@@ -26,10 +26,170 @@ DATA_PATH = ROOT / "data" / "raw" / "india_housing_prices.csv"
 MODEL_DIR = ROOT / "models"
 
 st.set_page_config(
-    page_title="Real Estate Investment Advisor",
-    page_icon="🏠",
+    page_title="Estate IQ · Property intelligence",
+    page_icon="⌂",
     layout="wide",
 )
+
+px.defaults.template = "plotly_white"
+px.defaults.color_discrete_sequence = ["#24564b", "#d39a55", "#718c7a", "#b96f55"]
+
+
+def apply_app_styles() -> None:
+    st.markdown(
+        """
+        <style>
+        :root {
+            color-scheme: light;
+            --ink: #24352e;
+            --muted: #748078;
+            --forest: #24564b;
+            --paper: #f7f5ef;
+            --line: #e6e5dc;
+        }
+        [data-testid="stAppViewContainer"] {
+            background:
+                radial-gradient(ellipse at 86% 0%, rgba(221, 231, 216, .48), transparent 34rem),
+                var(--paper);
+            color: var(--ink);
+        }
+        [data-testid="stHeader"] { background: transparent; }
+        [data-testid="stMain"] > div {
+            max-width: 1440px;
+            padding-top: 2rem;
+            padding-bottom: 4rem;
+        }
+        [data-testid="stSidebar"] {
+            background: #f0efe8;
+            border-right: 1px solid var(--line);
+        }
+        [data-testid="stSidebar"] > div:first-child { padding-top: 2rem; }
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+            color: var(--muted);
+        }
+        .estate-brand {
+            color: var(--forest);
+            font-size: .76rem;
+            font-weight: 750;
+            letter-spacing: .19em;
+            margin-bottom: 2.2rem;
+            text-transform: uppercase;
+        }
+        .estate-brand span {
+            color: #a87b42;
+            font-size: 1.15rem;
+            margin-right: .5rem;
+        }
+        .estate-hero {
+            background: linear-gradient(118deg, #e6eee4 0%, #f1efe6 68%, #f4e8d8 100%);
+            border: 1px solid #e1e6db;
+            border-radius: 22px;
+            margin: 0 0 1.25rem;
+            overflow: hidden;
+            padding: clamp(1.6rem, 4vw, 3.2rem);
+            position: relative;
+        }
+        .estate-hero:after {
+            border: 1px solid rgba(36, 86, 75, .12);
+            border-radius: 50%;
+            content: "";
+            height: 24rem;
+            position: absolute;
+            right: -7rem;
+            top: -13rem;
+            width: 24rem;
+        }
+        .estate-eyebrow {
+            color: #687b6d;
+            font-size: .72rem;
+            font-weight: 750;
+            letter-spacing: .17em;
+            margin-bottom: .85rem;
+            text-transform: uppercase;
+        }
+        .estate-hero h1 {
+            color: #243c32;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2.4rem, 5vw, 4.25rem);
+            font-weight: 400;
+            letter-spacing: -.055em;
+            line-height: 1.02;
+            margin: 0;
+            max-width: 760px;
+        }
+        .estate-hero p {
+            color: #5f7065;
+            font-size: 1.05rem;
+            line-height: 1.65;
+            margin: 1rem 0 0;
+            max-width: 620px;
+        }
+        [data-testid="stMetric"] {
+            background: rgba(255, 255, 252, .82);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 1.1rem 1.25rem;
+        }
+        [data-testid="stMetricLabel"] p {
+            color: var(--muted);
+            font-size: .8rem;
+        }
+        [data-testid="stMetricValue"] {
+            color: var(--forest);
+            font-family: Georgia, "Times New Roman", serif;
+        }
+        [data-testid="stTabs"] [role="tablist"] {
+            border-bottom: 1px solid var(--line);
+            gap: .45rem;
+        }
+        [data-testid="stTabs"] button[role="tab"] {
+            color: var(--muted);
+            font-weight: 600;
+        }
+        [data-testid="stTabs"] button[aria-selected="true"] {
+            color: var(--forest);
+        }
+        [data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+            background: #a87b42;
+        }
+        [data-testid="stPlotlyChart"],
+        [data-testid="stDataFrame"],
+        [data-testid="stForm"] {
+            background: #fffefa;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: .8rem;
+        }
+        [data-testid="stForm"] { padding: 1.4rem; }
+        [data-testid="stButton"] button[kind="primary"],
+        [data-testid="stFormSubmitButton"] button {
+            background: var(--forest);
+            border: 1px solid var(--forest);
+            border-radius: 10px;
+            color: white;
+            font-weight: 650;
+            min-height: 2.8rem;
+        }
+        [data-testid="stButton"] button[kind="primary"]:hover,
+        [data-testid="stFormSubmitButton"] button:hover {
+            background: #183f36;
+            border-color: #183f36;
+            color: white;
+        }
+        [data-testid="stCaptionContainer"] {
+            color: var(--muted);
+            line-height: 1.55;
+        }
+        @media (max-width: 700px) {
+            [data-testid="stMain"] > div { padding-top: 1rem; }
+            .estate-brand { margin-bottom: 1.3rem; }
+            .estate-hero { border-radius: 16px; }
+            [data-testid="stMetric"] { padding: .8rem; }
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 @st.cache_data(show_spinner=False)
@@ -64,12 +224,6 @@ def show_analytics(data: pd.DataFrame) -> None:
         "Summary metrics use every filtered listing; row-level charts use a "
         "reproducible sample of up to 30,000 listings."
     )
-    first, second, third, fourth = st.columns(4)
-    first.metric("Properties", f"{len(data):,}")
-    second.metric("Median asking price", money_lakhs(data["Price_in_Lakhs"].median()))
-    second.caption("Price is expressed in lakhs (₹100,000 units).")
-    third.metric("Median area", f"{data['Size_in_SqFt'].median():,.0f} sq ft")
-    fourth.metric("Cities", f"{data['City'].nunique():,}")
 
     price_tab, location_tab, feature_tab, data_tab = st.tabs(
         ["Price & size", "Locations", "Features", "Cleaned data"]
@@ -586,12 +740,16 @@ def show_advisor(data: pd.DataFrame) -> None:
 
 
 def main() -> None:
-    st.title("Real Estate Investment Advisor")
-    st.write(
-        "Explore Indian housing listings, compare local value, and model a "
-        "five-year appreciation scenario."
+    apply_app_styles()
+    st.markdown(
+        '<div class="estate-brand"><span>⌂</span>Estate IQ &nbsp; / &nbsp; '
+        "Property intelligence</div>",
+        unsafe_allow_html=True,
     )
-    uploaded = st.sidebar.file_uploader("Use another housing CSV", type=["csv"])
+    with st.sidebar:
+        st.markdown("### Your market desk")
+        st.caption("Explore Indian listings and test an investment scenario.")
+        uploaded = st.file_uploader("Use another housing CSV", type=["csv"])
     if uploaded is not None:
         try:
             data, cleaning = load_and_clean_data(uploaded)
@@ -605,7 +763,8 @@ def main() -> None:
         data, cleaning = load_data(str(DATA_PATH), DATA_PATH.stat().st_mtime)
 
     with st.sidebar:
-        st.subheader("Filters")
+        st.markdown("---")
+        st.markdown("#### Refine the market")
         cities = sorted(data["City"].dropna().astype(str).unique())
         selected_cities = st.multiselect("City", cities, default=cities)
         property_types = sorted(data["Property_Type"].dropna().astype(str).unique())
@@ -645,8 +804,34 @@ def main() -> None:
         & data["Size_in_SqFt"].between(*area_range)
         & data["BHK"].between(*bhk_range)
     ]
+    st.markdown(
+        """
+        <section class="estate-hero">
+            <div class="estate-eyebrow">Indian real estate · Market intelligence</div>
+            <h1>A clearer view<br>of your next move.</h1>
+            <p>Explore the market, compare asking prices, and pressure-test a
+            property with transparent, data-led signals.</p>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
+    first, second, third, fourth = st.columns(4)
+    first.metric("Listings in view", f"{len(filtered):,}")
+    second.metric(
+        "Median asking price",
+        money_lakhs(filtered["Price_in_Lakhs"].median())
+        if not filtered.empty
+        else "—",
+    )
+    third.metric(
+        "Median area",
+        f"{filtered['Size_in_SqFt'].median():,.0f} sq ft"
+        if not filtered.empty
+        else "—",
+    )
+    fourth.metric("Cities represented", f"{filtered['City'].nunique():,}")
     st.caption(
-        f"Showing {len(filtered):,} of {len(data):,} properties. "
+        f"Showing {len(filtered):,} of {len(data):,} listings · "
         f"Removed {cleaning['duplicates_removed']:,} duplicates and "
         f"{cleaning['invalid_rows_removed']:,} invalid rows. "
         f"IQR-flagged outliers (retained): price/sq ft "
