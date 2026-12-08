@@ -4,3 +4,22 @@ headless = true
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#24564b"
+backgroundColor = "#f7f5ef"
+secondaryBackgroundColor = "#efeee7"
+textColor = "#24352e"
+borderColor = "#dfe3d8"
+baseRadius = "medium"
+buttonRadius = "medium"
+showWidgetBorder = true
+showSidebarBorder = true
+chartCategoricalColors = ["#24564b", "#d39a55", "#718c7a", "#b96f55", "#8c6a4a"]
+
+[theme.sidebar]
+backgroundColor = "#eeeee6"
+secondaryBackgroundColor = "#e4e6dc"
+textColor = "#24352e"
+borderColor = "#dfe3d8"

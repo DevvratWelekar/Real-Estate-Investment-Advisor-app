@@ -1,9 +1,0 @@
- README.md                     |  23 [32m++++++++++++++[m[31m--[m
- app.py                        |  62 [32m++++++++++++++++++++++++++++++++[m[31m----------[m
- models/classifier.joblib      | Bin [31m9671[m -> [32m9625[m bytes
- models/regressor.joblib       | Bin [31m9568[m -> [32m9591[m bytes
- models/training_metadata.json |  38 [32m++++++++++++++++++[m[31m--------[m
- src/pipeline.py               |  43 [32m+++++++++++++++++++++[m[31m--------[m
- tests/test_pipeline.py        |  42 [32m++++++++++++++++++++++++++[m[31m--[m
- train.py                      |  26 [32m++++++++++++++[m[31m----[m
- 8 files changed, 186 insertions(+), 48 deletions(-)

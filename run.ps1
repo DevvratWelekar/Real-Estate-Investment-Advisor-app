@@ -26,7 +26,7 @@ try {
 } catch {
     $server = Start-Process -FilePath "python" `
         -ArgumentList @(
-            "-m", "streamlit", "run", "app.py",
+            "-m", "streamlit", "run", "streamlit_app.py",
             "--server.address", "127.0.0.1",
             "--server.headless", "true",
             "--server.port", "8501"
