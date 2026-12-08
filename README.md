@@ -4,7 +4,12 @@ Estate IQ is a Streamlit application for exploring Indian housing listings,
 screening properties, and reviewing the machine-learning models used in the
 advisor.
 
-**Live app:** [Open Estate IQ](https://devvratwelekar-real-estate-investment-advisor-app-app-rqih5t.streamlit.app/)
+**Live app:** [Open Estate IQ](https://devvratwelekar-real-estate-investment-advi-streamlit-app-ddhgfk.streamlit.app/)
+
+## Author
+
+**Devvrat Welekar**
+GitHub: [@DevvratWelekar](https://github.com/DevvratWelekar)
 
 ## Features
 
@@ -19,22 +24,45 @@ advisor.
 ## Project structure
 
 ```text
-streamlit_app.py       Canonical Streamlit entry point
-app.py                 Compatibility entry point for app.py-based hosts
-app_pages/
-  overview.py          Market overview page
-  advisor.py           Property assessment page
-  models.py            Model evaluation page
-src/
-  pipeline.py          Cleaning and model feature utilities
-  ui.py                Shared formatting helpers
-scripts/
-  train.py             Training and evaluation implementation
-train.py               Compatibility training command
-tests/                 Pipeline unit tests
-models/                Exported models and evaluation metadata
-data/raw/              Source housing listings
-data/processed/        Exported cleaned dataset
+Real-Estate-Investment-Advisor/
+|-- .devcontainer/
+|   `-- devcontainer.json
+|-- .streamlit/
+|   `-- config.toml
+|-- app_pages/
+|   |-- __init__.py
+|   |-- advisor.py
+|   |-- models.py
+|   `-- overview.py
+|-- data/
+|   |-- processed/
+|   |   `-- india_housing_prices_cleaned.csv
+|   `-- raw/
+|       `-- india_housing_prices.csv
+|-- models/
+|   |-- benchmarks.json
+|   |-- classifier.joblib
+|   |-- regressor.joblib
+|   `-- training_metadata.json
+|-- scripts/
+|   |-- __init__.py
+|   `-- train.py
+|-- src/
+|   |-- __init__.py
+|   |-- pipeline.py
+|   `-- ui.py
+|-- tests/
+|   |-- __init__.py
+|   `-- test_pipeline.py
+|-- app.py
+|-- mlflow.db
+|-- README.md
+|-- requirements.txt
+|-- requirements-training.txt
+|-- run.bat
+|-- run.ps1
+|-- streamlit_app.py
+`-- train.py
 ```
 
 ## Run locally
